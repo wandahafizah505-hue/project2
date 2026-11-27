@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaMind AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        .wiggle:active {
+            animation: wiggle 0.35s ease;
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.18);
+        }
+
+        .interactive-button {
+            transition: all 0.3s ease;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 dark:bg-[#1e1e20] dark:text-white transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 px-6 md:px-12 py-5">
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                NexaMind.AI
+            </h1>
+
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="hover:text-purple-400">Home</a>
+                <a href="#features" class="hover:text-purple-400">Features</a>
+                <a href="#pricing" class="hover:text-purple-400">Pricing</a>
+                <a href="#contact" class="hover:text-purple-400">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="wiggle text-3xl">
+                    <span id="themeIcon">☀️</span>
+                </button>
+
+                <button onclick="toggleMenu()" class="md:hidden text-3xl">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden pt-5 space-y-4">
+            <a href="#home" class="block">Home</a>
+            <a href="#features" class="block">Features</a>
+            <a href="#pricing" class="block">Pricing</a>
+            <a href="#contact" class="block">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="px-6 md:px-16 py-24">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <span class="inline-block bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 px-4 py-2 rounded-full text-sm mb-6">
+                    ✨ The Future of Artificial Intelligence
+                </span>
+
+                <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                    Think Smarter with
+                    <span class="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                        NexaMind AI.
+                    </span>
+                </h2>
+
+                <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-8">
+                    Discover a smarter way to work, learn, and create.
+                    NexaMind AI helps you turn ideas into possibilities
+                    with the power of artificial intelligence.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#features" class="interactive-button wiggle bg-gradient-to-r from-blue-600 to-purple-600 text-white px-7 py-3 rounded-xl font-semibold">
+                        Get Started →
+                    </a>
+
+                    <a href="#pricing" class="interactive-button wiggle border border-purple-500 text-purple-500 px-7 py-3 rounded-xl font-semibold">
+                        Explore Plans
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="interactive-card w-72 h-72 md:w-96 md:h-96 rounded-3xl bg-gradient-to-br from-blue-500 via-purple-500 to-indigo-700 flex items-center justify-center shadow-2xl">
+                    <div class="text-center text-white">
+                        <div class="text-8xl mb-5">✦</div>
+                        <h3 class="text-3xl font-bold">NexaMind AI</h3>
+                        <p class="mt-2 text-purple-100">Intelligence Beyond Limits</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="bg-gray-100 dark:bg-[#151517] px-6 md:px-16 py-20">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-14">
+                <p class="text-purple-500 font-semibold mb-3">OUR FEATURES</p>
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    Explore What We Offer
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-4">
+                    Powerful tools designed to make your daily life easier.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-7">
+
+                <div class="interactive-card wiggle bg-white dark:bg-black p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-5">🤖</div>
+                    <h3 class="text-xl font-bold mb-3">Smart Assistant</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Get helpful answers, ideas, and suggestions to support your daily activities.
+                    </p>
+                </div>
+
+                <div class="interactive-card wiggle bg-white dark:bg-black p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-5">📊</div>
+                    <h3 class="text-xl font-bold mb-3">Data Analysis</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Understand information more easily with smart data analysis.
+                    </p>
+                </div>
+
+                <div class="interactive-card wiggle bg-white dark:bg-black p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-5">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Task Automation</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Save time by simplifying repetitive tasks with intelligent automation.
+                    </p>
+                </div>
+
+                <div class="interactive-card wiggle bg-white dark:bg-black p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-5">✍️</div>
+                    <h3 class="text-xl font-bold mb-3">AI Creativity</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Turn your creative ideas into inspiring content and new possibilities.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="px-6 md:px-16 py-20">
+        <div class="max-w-5xl mx-auto">
+
+            <div class="text-center mb-14">
+                <p class="text-purple-500 font-semibold mb-3">OUR PRICING</p>
+                <h2 class="text-3xl md:text-4xl font-bold">Choose Your Plan</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-4">
+                    Find the right plan for your needs.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="interactive-card border border-gray-300 dark:border-gray-700 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-3">Basic Plan</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6">
+                        Perfect for everyday use.
+                    </p>
+
+                    <h2 class="text-4xl font-bold mb-6">
+                        Rp49.000<span class="text-base text-gray-500">/month</span>
+                    </h2>
+
+                    <ul class="space-y-4 mb-8">
+                        <li>✓ Smart AI Assistant</li>
+                        <li>✓ Basic Features</li>
+                        <li>✓ Standard Support</li>
+                    </ul>
+
+                    <a href="#contact" class="interactive-button wiggle block text-center border border-purple-500 text-purple-500 py-3 rounded-xl font-semibold">
+                        Choose Basic
+                    </a>
+                </div>
+
+                <div class="interactive-card border-2 border-purple-500 p-8 rounded-2xl relative">
+                    <span class="absolute -top-4 right-6 bg-purple-600 text-white px-4 py-1 rounded-full text-sm">
+                        Popular
+                    </span>
+
+                    <h3 class="text-2xl font-bold mb-3">Premium Plan</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6">
+                        For a more powerful experience.
+                    </p>
+
+                    <h2 class="text-4xl font-bold mb-6">
+                        Rp199.000<span class="text-base text-gray-500">/month</span>
+                    </h2>
+
+                    <ul class="space-y-4 mb-8">
+                        <li>✓ All Basic Features</li>
+                        <li>✓ Advanced AI Tools</li>
+                        <li>✓ Priority Support</li>
+                    </ul>
+
+                    <a href="#contact" class="interactive-button wiggle block text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-xl font-semibold">
+                        Choose Premium
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="bg-gray-100 dark:bg-[#202023] px-6 md:px-16 py-20">
+        <div class="max-w-3xl mx-auto">
+
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-5xl font-bold">
+                    Get In <span class="text-purple-500">Touch</span>
+                </h2>
+
+                <p class="text-gray-600 dark:text-gray-400 text-lg mt-5">
+                    Have a question? Send us a message.
+                </p>
+            </div>
+
+            <form onsubmit="sendWhatsApp(event)" class="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 p-7 md:p-10 rounded-3xl shadow-xl">
+
+                <div class="mb-7">
+                    <label class="block font-semibold text-lg mb-3">Your Name</label>
+                    <input id="name" type="text" required placeholder="Masukkan nama kamu"
+                        class="form-input w-full bg-gray-100 dark:bg-[#202023] border border-gray-300 dark:border-gray-600 rounded-2xl p-5 text-gray-900 dark:text-white">
+                </div>
+
+                <div class="mb-7">
+                    <label class="block font-semibold text-lg mb-3">Your Email</label>
+                    <input id="email" type="email" required placeholder="Masukkan email kamu"
+                        class="form-input w-full bg-gray-100 dark:bg-[#202023] border border-gray-300 dark:border-gray-600 rounded-2xl p-5 text-gray-900 dark:text-white">
+                </div>
+
+                <div class="mb-8">
+                    <label class="block font-semibold text-lg mb-3">Your Message</label>
+                    <textarea id="message" rows="6" required placeholder="Tulis pesan kamu..."
+                        class="form-input w-full bg-gray-100 dark:bg-[#202023] border border-gray-300 dark:border-gray-600 rounded-2xl p-5 text-gray-900 dark:text-white resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="interactive-button wiggle w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl text-lg font-bold">
+                    Send Message →
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white px-6 md:px-16 py-12">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+
+            <div>
+                <h2 class="text-2xl font-bold text-purple-400 mb-4">
+                    NexaMind AI.
+                </h2>
+
+                <p class="text-gray-400 leading-relaxed">
+                    Smarter technology for a better future.
+                    Explore new possibilities with NexaMind AI.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg mb-4">Contact</h3>
+                <p class="text-gray-400 mb-3">Email: your-email@gmail.com</p>
+                <p class="text-gray-400">Phone: 08xxxxxxxxxx</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg mb-4">Follow Us</h3>
+
+                <div class="flex flex-wrap gap-3 text-lg">
+
+                                            <a href="https://www.instagram.com/wanda.haf" class="hover:text-violet-400">Instagram</a>
+                        <a href="https://www.whatsapp.com/" class="hover:text-violet-400">WhatsApp</a>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    
+                        <p class="text-slate-400 text-sm mt-2">
+                        Phone: +62 882-0178-81786
+                    </p>
+    
+    
+    
+    
+        <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+            © 2026 NexaMind AI. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // DARK MODE DAN LIGHT MODE
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+
+            const isDark = document.documentElement.classList.contains('dark');
+
+            document.getElementById('themeIcon').textContent =
+                isDark ? '☀️' : '🌙';
+        }
+
+        // MOBILE MENU
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // FORM PESAN KE WHATSAPP
+        function sendWhatsApp(event) {
+            event.preventDefault();
+
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            const text =
+                "Halo, saya " + name +
+                "\nEmail: " + email +
+                "\nPesan: " + message;
+
+            const url =
+                "https://www.whatsapp.com/" + whatsappNumber +
+                "?text=" + encodeURIComponent(text);
+
+            window.open(url, "_blank");
+        }
+
+    </script>
+
+</body>
+</html>
